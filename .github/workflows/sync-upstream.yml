@@ -1,0 +1,22 @@
+# Keeps this fork in step with VoltAgent/awesome-design-md (Will, 10 December 2026; willbb2-agents/continuum#196).
+# Runs every Monday at 06:00 UTC, or by hand. Fast-forwards main from upstream; never force-pushes.
+name: Sync from upstream
+
+on:
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Merge upstream into main
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api -X POST "repos/${{ github.repository }}/merge-upstream" -f branch=main \
+            --jq '"\(.merge_type): \(.message)"' | tee -a "$GITHUB_STEP_SUMMARY"
