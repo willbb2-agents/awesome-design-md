@@ -1,5 +1,5 @@
 # Keeps this fork in step with VoltAgent/awesome-design-md (Will, 10 December 2026; willbb2-agents/continuum#196).
-# Runs every Monday at 06:00 UTC, or by hand. Fast-forwards main from upstream; never force-pushes.
+# Runs every Monday at 06:00 UTC, or by hand. Merges upstream main into ours (a merge commit, as this file is our own); never force-pushes. A conflict fails the run.
 name: Sync from upstream
 
 on:
